@@ -1,0 +1,96 @@
+cutcorner {
+  display: block;
+  width: fit-content;
+  --size: 40px;
+  --outset: 10px;
+  padding: var(--outset);
+  position: relative;
+  clip-path: polygon(
+    0 calc(var(--size) * var(--tl, 0)),
+    calc(var(--size) * var(--tl, 0)) 0,
+    calc(100% - var(--size) * var(--tr, 0)) 0,
+    100% calc(var(--size) * var(--tr, 0)),
+    100% calc(100% - var(--size) * var(--br, 0)),
+    calc(100% - var(--size) * var(--br, 0)) 100%,
+    calc(var(--size) * var(--bl, 0)) 100%,
+    0 calc(100% - var(--size) * var(--bl, 0))
+  );
+}
+
+cutcorner[topleft] {
+  --tl: 1;
+}
+cutcorner[topright] {
+  --tr: 1;
+}
+cutcorner[bottomright] {
+  --br: 1;
+}
+cutcorner[bottomleft] {
+  --bl: 1;
+}
+
+cutcorner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --gr: hsl(0 0% 0% / 0.5) 50%, #0000;
+  background: radial-gradient(100% 100% at top left, var(--gr)) top left /
+      calc(var(--size) * var(--tl, 0)) calc(var(--size) * var(--tl, 0)),
+    radial-gradient(100% 100% at top right, var(--gr)) top right /
+      calc(var(--size) * var(--tr, 0)) calc(var(--size) * var(--tr, 0)),
+    radial-gradient(100% 100% at bottom right, var(--gr)) bottom right /
+      calc(var(--size) * var(--br, 0)) calc(var(--size) * var(--br, 0)),
+    radial-gradient(100% 100% at bottom left, var(--gr)) bottom left /
+      calc(var(--size) * var(--bl, 0)) calc(var(--size) * var(--bl, 0));
+  background-repeat: no-repeat;
+}
+
+h1 {
+  margin: 0;
+  background-color: white;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 0 5px hsl(0 0% 0% / 0.5);
+}
+
+.img1 {
+  padding: 20px;
+  border: none;
+  background-image: linear-gradient(43deg, #4158d0 0%, #c850c0 46%, #ffcc70 100%);
+  box-shadow: 0 0 5px hsl(0 0% 0% / 0.5);
+}
+
+.img2 {
+  box-shadow: 0 0 5px hsl(0 0% 0% / 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background-image: linear-gradient(62deg, #fbab7e 0%, #f7ce68 100%);
+  font-family: system-ui, sans-serif; /* corregido "sytem-ui" */
+}
+
+.container {
+  max-width: 800px;
+  margin-inline: auto; /* corregido "margin: inline: auto" */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+img {
+  max-width: 100%;
+}
